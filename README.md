@@ -20,6 +20,20 @@ A pure Bash Reddit client — browse, search, post, comment, vote, and manage yo
 - `jq`
 - `python3`
 
+## Installation
+
+```bash
+git clone https://github.com/tomtaila/reddit-cli.git
+cd reddit-cli
+sudo ln -s "$(pwd)/scripts/reddit.sh" /usr/local/bin/reddit
+```
+
+This creates a `reddit` command available system-wide. To uninstall:
+
+```bash
+sudo rm /usr/local/bin/reddit
+```
+
 ## Setup
 
 1. Create a Reddit "script" type app at https://www.reddit.com/prefs/apps/
@@ -37,7 +51,7 @@ export REDDIT_PASSWORD="your_password"
 ### Interactive Login
 
 ```bash
-./scripts/reddit.sh auth login
+reddit auth login
 ```
 
 Credentials are stored in `~/.config/reddit-cli/config.json` (chmod 600). Tokens auto-refresh when expired.
@@ -46,41 +60,41 @@ Credentials are stored in `~/.config/reddit-cli/config.json` (chmod 600). Tokens
 
 ```bash
 # Browse
-./scripts/reddit.sh browse programming          # r/programming, hot
-./scripts/reddit.sh top askreddit -t week        # top posts this week
-./scripts/reddit.sh browse -l 10                 # limit to 10
+reddit browse programming          # r/programming, hot
+reddit top askreddit -t week       # top posts this week
+reddit browse -l 10                # limit to 10
 
 # Search
-./scripts/reddit.sh search "rust programming"
-./scripts/reddit.sh search "best practices" -r golang -s top -t year
+reddit search "rust programming"
+reddit search "best practices" -r golang -s top -t year
 
 # View a post with comments
-./scripts/reddit.sh post show <post-id>
-./scripts/reddit.sh post show <id> -s top -d 3  # sort by top, depth 3
+reddit post show <post-id>
+reddit post show <id> -s top -d 3  # sort by top, depth 3
 
 # Post & interact
-./scripts/reddit.sh post submit --subreddit test --title "Hello" --kind self --text "Body"
-./scripts/reddit.sh comment <post-id> --text "Great post!"
-./scripts/reddit.sh reply <comment-id> --text "I agree"
-./scripts/reddit.sh vote up <id>
+reddit post submit --subreddit test --title "Hello" --kind self --text "Body"
+reddit comment <post-id> --text "Great post!"
+reddit reply <comment-id> --text "I agree"
+reddit vote up <id>
 
 # Subreddits
-./scripts/reddit.sh sub info programming
-./scripts/reddit.sh sub join rust
-./scripts/reddit.sh sub list
+reddit sub info programming
+reddit sub join rust
+reddit sub list
 
 # Users
-./scripts/reddit.sh user info spez
-./scripts/reddit.sh user posts spez
+reddit user info spez
+reddit user posts spez
 
 # Inbox
-./scripts/reddit.sh inbox unread
-./scripts/reddit.sh inbox send --to username --subject "Hi" --body "Message"
+reddit inbox unread
+reddit inbox send --to username --subject "Hi" --body "Message"
 
 # Save & open
-./scripts/reddit.sh save <id>
-./scripts/reddit.sh saved
-./scripts/reddit.sh open <id>
+reddit save <id>
+reddit saved
+reddit open <id>
 ```
 
 ## Common Options
